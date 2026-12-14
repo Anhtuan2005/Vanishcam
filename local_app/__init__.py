@@ -1,0 +1,1 @@
+"""VanishCam local desktop application."""

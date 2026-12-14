@@ -1,0 +1,66 @@
+/* Keep the common states inside Chrome's popup height at normal browser zoom. */
+header { padding-top: 14px; padding-bottom: 12px; }
+h1 { font-size: 19px; margin: 14px 0 6px; }
+#hint { min-height: 42px; }
+.actions { margin: 14px 0 8px; }
+details { margin: 12px 0; padding-top: 10px; }
+footer { padding-top: 9px; padding-bottom: 10px; }
+.preview-fps {
+  position: absolute; right: 8px; top: 8px; font-size: 10px;
+  color: var(--white); background: oklch(24% .02 160 / .85);
+  border-radius: 3px; padding: 3px 5px; font-variant-numeric: tabular-nums;
+}
+.preview-label { font-size: 8px; }
+.person-picker { display: flex; gap: 8px; margin-top: 8px; }
+.choosing-person .steps { margin-top: 10px; }
+.choosing-person h1 { margin-top: 10px; }
+.choosing-person #hint { font-size: 13px; }
+.choosing-person .actions { margin-top: 10px; }
+#pick-recommended { flex: 1; min-width: 0; }
+#pick-recommended button { width: 100%; min-height: 42px; padding: 10px; }
+#pick-other {
+  width: 128px; min-height: 42px; padding: 8px; border: 1px solid var(--line);
+  border-radius: 6px; color: var(--ink); background: var(--paper); font: inherit; font-size: 12px;
+}
+#scope { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+#change-person {
+  flex: none; min-height: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--green); font-size: 11px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+}
+#change-person:hover:not(:disabled) { background: transparent; color: var(--ink); }
+.preview-label, .preview-fps { z-index: 110; pointer-events: none; }
+#frame-overlays { position: absolute; pointer-events: none; }
+#people { position: absolute; inset: 0; }
+.person-choice {
+  position: absolute; padding: 0; min-height: 22px; min-width: 22px;
+  border: 1px solid oklch(98% 0 0 / .85); border-radius: 2px;
+  background: transparent; pointer-events: auto; text-align: left;
+}
+.person-choice[aria-pressed="true"] { border: 2px solid oklch(82% .15 165); }
+.person-choice:hover:not(:disabled) { background: oklch(98% 0 0 / .08); }
+.person-choice:active:not(:disabled) { background: oklch(82% .15 165 / .14); }
+.person-choice:disabled { background: transparent; border-color: oklch(98% 0 0 / .65); cursor: progress; }
+.person-choice:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.person-choice span {
+  position: absolute; top: 0; left: 0; max-width: 100%; padding: 2px 4px;
+  overflow: hidden; white-space: nowrap; font: 600 10px/1.4 "Segoe UI",sans-serif;
+  background: oklch(24% .02 160 / .9); color: white; border-radius: 0 0 2px 0;
+}
+.person-choice[aria-pressed="true"] span { background: oklch(35% .06 170); }
+.scan-missing {
+  position: absolute; z-index: 105; border: 2px dashed oklch(84% .14 85);
+  background: oklch(84% .14 85 / .08); pointer-events: none;
+}
+.scan-target {
+  position: absolute; z-index: 106; top: 22%; height: 56%; width: 2px;
+  background: oklch(84% .13 165); pointer-events: none;
+  box-shadow: 0 0 0 1px oklch(22% .02 165 / .6);
+}
+.scan-target span {
+  position: absolute; top: -23px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 10px; font-weight: 600; padding: 3px 5px;
+  border-radius: 3px; color: var(--white); background: oklch(30% .05 165 / .95);
+}
+#scan-direction { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 107; pointer-events: none; overflow: visible; }
+#scan-direction path { fill: none; stroke: oklch(88% .13 165); stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px oklch(22% .02 165)); }

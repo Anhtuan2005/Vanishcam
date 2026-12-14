@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VanishCam</title><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="preview.css"><link rel="stylesheet" href="gesture-guide.css"></head>
+<body>
+  <header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h16v18H8zM3 12v8m26-8v8M12 12l4 9 4-9"/></svg><span>VanishCam</span></div><span class="edition">MEET · THỬ NGHIỆM</span></header>
+  <main>
+    <div class="preview"><img id="preview" alt="Video camera sau xử lý VanishCam, trước hiệu ứng của Meet" hidden><div id="empty"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="13" width="25" height="22" rx="4"/><path d="m32 20 9-5v18l-9-5M16 23h7"/></svg><span id="empty-message">Bật camera trong Google Meet</span></div><div id="frame-overlays"><div id="people" role="group" aria-label="Chọn người cần biến mất"></div><div id="scan-missing" class="scan-missing" hidden></div><div id="scan-target" class="scan-target" hidden><span id="scan-target-label"></span></div></div><span class="preview-label" id="preview-label" hidden>CAMERA · TRƯỚC HIỆU ỨNG MEET</span><span id="preview-fps" class="preview-fps" hidden>0 FPS</span></div>
+    <details id="gesture-guide" class="gesture-guide">
+      <summary>Hướng dẫn cử chỉ</summary>
+      <div class="gesture-content">
+        <label for="gesture-effect">Cử chỉ minh hoạ</label><select id="gesture-effect"></select>
+        <div class="gesture-view">
+          <svg id="gesture-stage" viewBox="0 0 360 240" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+          <button id="gesture-playback" type="button" aria-label="Tạm dừng hướng dẫn" aria-describedby="gesture-caption" title="Tạm dừng hướng dẫn">
+            <span class="gesture-play-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="gesture-play-icon" d="m8 5 11 7-11 7z"/><path class="gesture-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></span>
+          </button>
+          <div class="gesture-timeline" aria-hidden="true"><span id="gesture-progress"></span></div>
+        </div>
+        <p id="gesture-caption"></p>
+        <p class="gesture-note">Cử chỉ mẫu cho app desktop. Extension hiện dùng nút Biến mất.</p>
+      </div>
+    </details>
+    <div id="person-picker" class="person-picker" role="group" aria-label="Chọn người cần biến mất" hidden>
+      <div id="pick-recommended"></div>
+      <select id="pick-other" aria-label="Chọn người khác"><option value="">Người khác…</option></select>
+    </div>
+    <div class="steps" aria-label="Các bước"><span id="step1">01 · Camera</span><span id="step2">02 · Quét nền</span><span id="step3">03 · Biến mất</span></div>
+    <section aria-live="polite" aria-atomic="true"><h1 id="title">Mở Google Meet để bắt đầu</h1><p id="hint">Mở một phòng họp hoặc màn hình xem trước, rồi bật camera. Bạn có thể quét nền trước khi tham gia.</p></section>
+    <div id="progress-wrap" hidden><div class="progress-label"><span id="scan-progress-label">Phần nền đã thu được</span><span id="percent">0%</span></div><progress id="progress" max="100" value="0" aria-label="Phần nền đã thu được"></progress></div>
+    <div class="actions"><button id="primary" disabled>Quét nền phòng</button><button id="secondary" class="secondary" hidden>Hiện lại ngay</button></div>
+    <p class="scope" id="scope"><span id="selection-summary">Chọn một người để biến mất. Giữ camera cố định.</span><button id="change-person" type="button" aria-controls="person-picker" aria-expanded="false" hidden>Đổi người</button></p>
+    <details><summary>Cách quét nền mà vẫn ở trong hình</summary><ol><li>Nếu có nhiều người, bấm <strong>Chọn Người…</strong> dưới video hoặc chọn số tương ứng trong <strong>Người khác…</strong>. Ngồi giữa hình rồi bấm <strong>Quét nền phòng</strong>.</li><li>Dịch người sang trái, giữ khoảng một giây; sau đó sang phải. Để camera nhìn thấy cả phần phía sau đầu, vai và ghế.</li><li>Trở về giữa hình. Khi nền đã đủ, bấm <strong>Biến mất</strong>.</li></ol><p>Chỗ nào vẫn bị che thì chưa thể khôi phục chính xác. Nếu ghế hoặc người khác che phần nền cần lấy, hãy để lộ phần đó rồi quét tiếp. Quét lại khi đổi góc camera hoặc thay đổi phòng.</p></details>
+  </main>
+  <footer><span id="runtime">Xử lý trên máy</span><span>0.2.7</span></footer>
+  <script type="module" src="popup.js"></script>
+</body></html>

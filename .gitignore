@@ -1,0 +1,8 @@
+
+.venv-local/
+.venv/
+venv/
+.diagnostics/
+__pycache__/
+*.pyc
+.env

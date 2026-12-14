@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VanishCam · Mẫu hướng dẫn tối giản</title>
+<style>
+:root{color-scheme:light;--paper:oklch(.985 .004 120);--ink:oklch(.28 .012 160);--muted:oklch(.52 .02 160);--line:oklch(.88 .01 160);--green:oklch(.46 .065 165)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px "Segoe UI",system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:28px 30px 20px}header{display:flex;justify-content:space-between;align-items:baseline;gap:20px}h1{font-size:24px;font-weight:600;margin:0}header p{margin:0;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:10px;align-items:center;margin:20px 0 6px}button,select{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}button:hover,select:hover{background:oklch(.96 .008 160)}button:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}button.primary{background:var(--green);color:var(--paper);border-color:var(--green)}.options{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}.option{padding:0 12px}.option+.option{border-left:1px solid var(--line)}h2{margin:0;font-size:16px;font-weight:600}h2 span{font-variant-numeric:tabular-nums;color:var(--muted);margin-right:9px}.description{font-size:12px;color:var(--muted);margin:5px 0 0}svg{width:100%;display:block;height:auto;overflow:visible}.caption{text-align:center;font-size:14px;margin:14px 0 10px}.track{height:2px;background:var(--line);width:220px;margin:auto}.track span{display:block;background:var(--green);height:100%;transform-origin:left}.note{color:var(--muted);font-size:12px;margin:22px 0 0}.export .toolbar,.export .note{display:none}.export main{padding-top:24px}.export .options{margin-top:28px}.export header p{font-size:14px}.export .caption{margin-top:6px}.export.still .track,.export.still .caption{display:none}@media(max-width:700px){main{padding:20px}header{display:block}header p{margin-top:8px}.toolbar{flex-wrap:wrap}.options{grid-template-columns:1fr;gap:24px}.option{padding:0}.option+.option{border-left:0;border-top:1px solid var(--line);padding-top:20px}svg{max-height:300px}h1{font-size:21px}}
+</style></head><body><main>
+<header><h1>VanishCam · Hướng dẫn cử chỉ</h1><p id="effect-label">Naruto</p></header>
+<div class="toolbar"><label for="effect">Cử chỉ</label><select id="effect"><option value="naruto">Naruto</option><option value="teleport">Teleport</option></select><button id="play" class="primary">Tạm dừng</button><button id="replay">Xem lại từ đầu</button></div>
+<div class="options">
+  <div class="option"><h2><span>01</span>Nét đen</h2><p class="description">Đơn sắc, giống hình hướng dẫn thao tác.</p><svg viewBox="0 0 360 240" role="img" aria-label="Mẫu nét đen, chỉ có khuôn mặt và bàn tay"></svg></div>
+  <div class="option"><h2><span>02</span>Quét khuôn mặt</h2><p class="description">Nét xanh mảnh và khung định vị khuôn mặt.</p><svg viewBox="0 0 360 240" role="img" aria-label="Mẫu icon quét khuôn mặt, chỉ có khuôn mặt và bàn tay"></svg></div>
+  <div class="option"><h2><span>03</span>Mảng phẳng</h2><p class="description">Tay tô màu, dễ nhìn khi hiển thị nhỏ.</p><svg viewBox="0 0 360 240" role="img" aria-label="Mẫu mảng phẳng, chỉ có khuôn mặt và bàn tay"></svg></div>
+</div><p class="caption" id="caption"></p><div class="track" aria-hidden="true"><span id="progress"></span></div>
+<p class="note">Mẫu thiết kế để chọn. Hình minh hoạ chạy riêng, không truy cập camera hoặc thay đổi extension.</p>
+</main><script src="motion.js"></script><script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const stages=[...document.querySelectorAll('svg')],button=document.getElementById('play');
+let mode='naruto',elapsed=0,playing=!reduced.matches,last=0,raf=0;
+window.renderAt=(seconds,gesture=mode)=>{
+  mode=gesture;let result;
+  stages.forEach((stage,i)=>{result=GestureConcepts.frame(i,gesture,seconds);stage.innerHTML=result.svg;});
+  document.getElementById('caption').textContent=result.step;
+  document.getElementById('effect-label').textContent=gesture==='naruto'?'Naruto · Hai cặp ngón tạo chữ thập':'Teleport · Hai ngón chạm trán';
+  document.getElementById('progress').style.transform=`scaleX(${result.progress})`;
+};
+function tick(now){raf=0;if(!playing||document.hidden){last=0;return;}if(last)elapsed+=(now-last)/1000;last=now;renderAt(elapsed);raf=requestAnimationFrame(tick);}
+function sync(){if(raf)cancelAnimationFrame(raf);last=0;button.textContent=playing?'Tạm dừng':'Phát hướng dẫn';if(playing&&!document.hidden)raf=requestAnimationFrame(tick);}
+window.pauseDemo=()=>{playing=false;sync();};
+document.getElementById('effect').addEventListener('change',e=>{mode=e.target.value;elapsed=0;renderAt(0);sync();});
+button.addEventListener('click',()=>{playing=!playing;sync();});
+document.getElementById('replay').addEventListener('click',()=>{elapsed=0;playing=true;renderAt(0);sync();});
+document.addEventListener('visibilitychange',sync);
+reduced.addEventListener('change',()=>{if(reduced.matches)playing=false;sync();});
+renderAt(0);sync();
+</script></body></html>

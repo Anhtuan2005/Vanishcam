@@ -1,0 +1,26 @@
+{
+  "name": "vanishcam-extension",
+  "version": "0.2.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:preview": "node tests/preview-performance.mjs",
+    "test:connection": "node tests/connection.mjs --action",
+    "package": "node scripts/build.mjs --zip",
+    "test:multi": "node tests/multi-person.mjs",
+    "test:picker": "node tests/picker.mjs --ack",
+    "test:commands": "node tests/commands.mjs",
+    "test:gestures": "node tests/gesture-guide.mjs",
+    "demo:gestures": "node scripts/render-gesture-demo.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.24.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.58.2"
+  }
+}
